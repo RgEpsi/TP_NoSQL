@@ -16,10 +16,11 @@ async function demarrer() {
     });
 }
 
-
 const express = require("express");
 const { getEnabledCategories } = require("trace_events");
 const app = express();
+
+app.use(express.json());
 
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -64,6 +65,14 @@ app.get("/api/besoin/categories", async (req, res) => {
     res.json(classement_categories);
 });
 
+app.get("/api/dons", async (req, res) => {
+    const resultats = await dons.aggregate([
+        { $group: { _id: null, totalDons: { $sum: "$montant" } } }
+    ]).toArray();
+
+    const totalDons = resultats[0]?.totalDons ?? 0;
+    res.json({ totalDons });
+});
 
 demarrer().catch(console.error)
 
