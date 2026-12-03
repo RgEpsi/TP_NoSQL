@@ -1,46 +1,65 @@
 <!DOCTYPE html>
 <html lang="fr">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Noël solidaire</title>
-</head>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Noël solidaire</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
 
-<body>
-    <p>Jouets collectés / souhaits : <span id="quantite-collectee"></span> / <span id="total-souhaits"></span></p>
+    <body>
+        <main>
+            <header>
+                <h1>Noël solidaire</h1>
+            </header>
 
-    <h2>Les 10 produits les plus demandés</h2>
-    <ol id="classement-produits"></ol>
+            <section class="collecte" aria-label="Bilan de la collecte">
+                <p>Jouets collectés / souhaits : <span id="quantite-collectee"></span> / <span id="total-souhaits"></span></p>
 
-    <h2>Les catégories les plus demandées</h2>
-    <ol id="classement-categories"></ol>
+            </section>
 
-    <h2>Proposer un don de jouet</h2>
-    <form id="formulaire-don">
-        <p>
-            <label for="donneur">Donneur</label>
-            <input id="donneur" name="donneur" type="text" required>
-        </p>
-        <p>
-            <label for="produit">Produit</label>
-            <input id="produit" name="produit" type="text" required>
-        </p>
-        <p>
-            <label for="categorie">Catégorie</label>
-            <select id="categorie" name="categorie" required>
-                <option value="">Choisir une catégorie</option>
-            </select>
-        </p>
-        <p>
-            <label for="quantite">Quantité</label>
-            <input id="quantite" name="quantite" type="number" min="1" max="2147483647" step="1" required>
-        </p>
-        <button id="enregistrer-don" type="submit" disabled>Enregistrer le don</button>
-    </form>
-    <p id="message-don" role="status"></p>
+            <div class="classements">
+                <section class="carte">
+                    <h2>Les 10 produits les plus demandés</h2>
+                    <ol id="classement-produits"></ol>
 
-    <script src="script.js"></script>
-</body>
+                </section>
+                <section class="carte">
+                    <h2>Les catégories les plus demandées</h2>
+                    <ol id="classement-categories"></ol>
+
+                </section>
+            </div>
+
+            <section class="carte don">
+                <h2>Proposer un don de jouet</h2>
+                <form id="formulaire-don">
+                    <p>
+                        <label for="donneur">Donneur</label>
+                        <input id="donneur" name="donneur" type="text" required>
+                    </p>
+                    <p>
+                        <label for="produit">Produit</label>
+                        <input id="produit" name="produit" type="text" required>
+                    </p>
+                    <p>
+                        <label for="categorie">Catégorie</label>
+                        <select id="categorie" name="categorie" required>
+                            <option value="">Choisir une catégorie</option>
+                        </select>
+                    </p>
+                    <p>
+                        <label for="quantite">Quantité</label>
+                        <input id="quantite" name="quantite" type="number" min="1" max="2147483647" step="1" required>
+                    </p>
+                    <button id="enregistrer-don" type="submit" disabled>Enregistrer le don</button>
+                </form>
+                <p id="message-don" role="status"></p>
+
+            </section>
+        </main>
+        <script src="script.js"></script>
+    </body>
 
 </html>
