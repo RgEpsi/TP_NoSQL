@@ -74,5 +74,42 @@ app.get("/api/dons", async (req, res) => {
     res.json({ totalDons });
 });
 
+app.post("/api/dons", async (req, res) => {
+    const { donneur, produit, categorie, quantite } = req.body || {};
+
+    if (typeof donneur !== "string" || typeof produit !== "string" ||
+        typeof categorie !== "string") {
+        return res.status(400).json({ erreur: "Les champs texte sont obligatoires." });
+    }
+
+    const don = {
+        donneur: donneur.trim(),
+        produit: produit.trim(),
+        categorie: categorie.trim(),
+        quantite,
+        dateReception: new Date()
+    };
+
+    if (!don.donneur || !don.produit || !don.categorie) {
+        return res.status(400).json({ erreur: "Remplis le donneur, le produit et la catégorie." });
+    }
+
+    // La validation MongoDB attend un entier BSON de type int (32 bits).
+    if (!Number.isInteger(quantite) || quantite < 1 || quantite > 10000) {
+        return res.status(400).json({ erreur: "La quantité doit être un entier entre 1 et 10 000." });
+    }
+
+    try {
+        const resultat = await dons.insertOne(don);
+        res.status(201).json({ ...don, _id: resultat.insertedId });
+    } catch (erreur) {
+        if (erreur.code === 121) {
+            return res.status(400).json({ erreur: "Le don ne respecte pas la validation MongoDB." });
+        }
+        console.error(erreur);
+        res.status(500).json({ erreur: "Impossible d'enregistrer le don." });
+    }
+});
+
 demarrer().catch(console.error)
 

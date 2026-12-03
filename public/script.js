@@ -24,16 +24,81 @@ async function chargerProduits() {
 
 async function chargerCategories() {
     const reponse = await fetch("/api/besoin/categories");
+    if (!reponse.ok) {
+        throw new Error("Impossible de charger les catégories.");
+    }
     const categories = await reponse.json();
     const liste = document.getElementById("classement-categories");
+    const selection = document.getElementById("categorie");
+    const categorieChoisie = selection.value;
     liste.textContent = "";
+    selection.options.length = 1;
 
     for (const categorie of categories) {
         const ligne = document.createElement("li");
         ligne.textContent = categorie.categorie + " : " + categorie.total + " souhaits";
         liste.appendChild(ligne);
+
+        const option = document.createElement("option");
+        option.value = categorie.categorie;
+        option.textContent = categorie.categorie;
+        selection.appendChild(option);
     }
+    selection.value = categorieChoisie;
 }
 
 chargerProduits();
-chargerCategories();
+chargerCategories().then(() => {
+    document.getElementById("enregistrer-don").disabled = false;
+}).catch(() => {
+    document.getElementById("message-don").textContent = "Impossible de charger les catégories. Actualise la page pour réessayer.";
+});
+
+
+async function enregistrerDon(evenement) {
+    evenement.preventDefault();
+    const formulaire = document.getElementById("formulaire-don");
+    const bouton = document.getElementById("enregistrer-don");
+    const message = document.getElementById("message-don");
+    const don = {
+        donneur: document.getElementById("donneur").value.trim(),
+        produit: document.getElementById("produit").value.trim(),
+        categorie: document.getElementById("categorie").value,
+        quantite: Number(document.getElementById("quantite").value)
+    };
+
+    bouton.disabled = true;
+    message.textContent = "Enregistrement en cours…";
+
+    try {
+        const reponse = await fetch("/api/dons", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(don)
+        });
+        const resultat = await reponse.json();
+
+        if (!reponse.ok) {
+            message.textContent = resultat.erreur;
+            return;
+        }
+
+        formulaire.reset();
+        message.textContent = "Don enregistré avec succès.";
+
+        // Actualiser les données de la page après l'enregistrement.
+        try {
+            await chargerTableauDeBord();
+            await chargerProduits();
+            await chargerCategories();
+        } catch (erreur) {
+            message.textContent = "Le don est enregistré, mais l'actualisation a échoué.";
+        }
+    } catch (erreur) {
+        message.textContent = "Impossible de communiquer avec le serveur.";
+    } finally {
+        bouton.disabled = false;
+    }
+}
+
+document.getElementById("formulaire-don").addEventListener("submit", enregistrerDon);
