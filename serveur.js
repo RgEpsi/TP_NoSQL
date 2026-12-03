@@ -57,7 +57,7 @@ app.get("/api/besoin/produits", async (req, res) => {
 app.get("/api/besoin/categories", async (req, res) => {
     const classement_categories = await lettres.aggregate([
         { $unwind: "$souhaits" },
-        { $group: { _id: "$souhaits.categories", total: { $sum: 1 } } },
+        { $group: { _id: "$souhaits.categorie", total: { $sum: 1 } } },
         { $sort: { total: -1, _id: 1 } },
         { $project: { _id: 0, categorie: "$_id", total: 1 } }
     ]).toArray();
