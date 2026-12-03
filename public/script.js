@@ -6,6 +6,8 @@ async function chargerTableauDeBord() {
     // Afficher dans la page le nombre de souhaits retourné par MongoDB
     document.getElementById("total-souhaits").textContent =
         donnees.totalSouhaits;
+    document.getElementById("quantite-collectee").textContent =
+        donnees.quantiteCollectee;
 }
 chargerTableauDeBord(); // Charger les données à l'ouverture de la page
 

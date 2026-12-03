@@ -41,7 +41,18 @@ app.get("/api/tableau-de-bord", async (req, res) => {
     ]).toArray();
 
     const totalSouhaits = resultats[0]?.totalSouhaits ?? 0;
-    res.json({ totalSouhaits });
+
+    const totaux = await dons.aggregate([
+        {
+            $group: {
+                _id: null,
+                quantiteCollectee: { $sum: "$quantite" }
+            }
+        }
+    ]).toArray();
+
+    const quantiteCollectee = totaux[0]?.quantiteCollectee ?? 0;
+    res.json({ totalSouhaits, quantiteCollectee });
 });
 
 app.get("/api/besoin/produits", async (req, res) => {
